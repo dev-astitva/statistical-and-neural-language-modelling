@@ -6,6 +6,27 @@ How well can a model predict what comes after **"she was"**? This project compar
 
 The **LSTM** achieved the lowest mean test perplexity on both books. **Linear interpolation** came second on both, beating the feed-forward network despite using only token counts.
 
+## Interactive Streamlit app
+
+Use **Prediction lab** to select a book and model, type a prompt and press Enter. Adjust the number of suggestions, append the leading prediction, or compare all six models on the same prompt. Try **She was** and **I saw zorbaxium** to see how the context changes. Bar lengths are relative to the leading suggestion. Percentages use the full vocabulary.
+
+Open **Project & results** for the experiment design, training settings, mean train and test perplexities, and the downloadable PDF. Scores come from the first line of each file in [outputs/](outputs/). Predictions use the original Python modules and saved CPU checkpoints.
+
+### Run locally
+
+From the repository root, use Python 3.12 in a virtual environment.
+
+```bash
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
+```
+
+Open the local URL printed in the terminal. The first run prepares the vocabularies and validation weights. Counts and neural networks are cached as needed. Restart the app after replacing books, checkpoints or score files.
+
+### Streamlit Community Cloud
+
+Select this repository and the branch containing [app.py](app.py). Set the entry point to `app.py` and use Python 3.12. Keep the two books, four checkpoints, output files and [report](Report.pdf) in their existing locations. No API key or external model service is required.
+
 ## Try a prediction
 
 The repository includes both books and four trained checkpoints. You can run predictions on a CPU without retraining.
